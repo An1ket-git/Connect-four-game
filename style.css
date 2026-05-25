@@ -1,0 +1,168 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & SYSTEM VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --color-bg: #e9e7fd;
+    --color-primary: #4f3ff0;
+    --color-board-slot: #d5deff;
+    --color-player1: #34c471; /* Accent vibrant green */
+    --color-player2: #df3670; /* Accent vibrant pinkish-red */
+    --color-text-dark: #333333;
+    
+    /* Typography */
+    --font-primary: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, Arial, sans-serif;
+    
+    /* Animation Speeds */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESETS & FOUNDATION
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--color-text-dark);
+}
+
+#container {
+    text-align: center;
+    width: 100%;
+    max-width: 520px; /* Restricts the board from blowing up on ultra-wide monitors */
+}
+
+/* ==========================================================================
+   3. COMPONENTS
+   ========================================================================== */
+
+/* Player Indicator Heading */
+.player-heading {
+    margin-bottom: 24px;
+    color: var(--color-primary);
+    font-size: clamp(1.75rem, 5vw, 2.5rem); /* Fluid typography scales elegantly across viewports */
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Fluid Game Board Grid (Addresses the mobile-breaking 70px bug) */
+#grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* Uses fractional units for seamless fluid resizing */
+    gap: clamp(6px, 1.5vw, 10px);
+    background: var(--color-primary);
+    padding: clamp(10px, 2.5vw, 16px);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(79, 63, 240, 0.25);
+    width: 100%;
+}
+
+/* Individual Grid Slot Slots */
+.cell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Guarantees slots remain perfect circles regardless of device dimensions */
+    background: var(--color-board-slot);
+    border-radius: 50%; /* Rounded out to look exactly like the target mockup */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    overflow: hidden;
+}
+
+/* Interactive Disc Container Buttons */
+.btn {
+    width: 86%;
+    height: 86%;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+/* Native Browser Outline Overrides for Premium Keyboard Accessibility */
+.btn:focus-visible, 
+#reset:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Unique Micro-interactions on Hover */
+.btn:not(.player1):not(.player2):hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. PLAYER DISC PIECES & ANIMATIONS
+   ========================================================================== */
+.player1 {
+    background: var(--color-player1);
+    animation: dropDisc var(--transition-bounce) forwards;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.player2 {
+    background: var(--color-player2);
+    animation: dropDisc var(--transition-bounce) forwards;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Unique Kinetic CSS Drop Animation */
+@keyframes dropDisc {
+    0% {
+        transform: translateY(-70px) scaleY(0.85);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(4px) scaleY(1.05);
+    }
+    80% {
+        transform: translateY(-2px) scaleY(0.95);
+    }
+    100% {
+        transform: translateY(0) scaleY(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   5. ACTION ACCESSORIES (RESET BUTTON)
+   ========================================================================== */
+.btn-reset {
+    margin-top: 28px;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 2px solid var(--color-primary);
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all var(--transition-fast);
+}
+
+.btn-reset:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 63, 240, 0.2);
+}
+
+.btn-reset:active {
+    transform: translateY(0);
+}
